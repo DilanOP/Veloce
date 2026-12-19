@@ -57,8 +57,8 @@ Use migrations from day 1. Seed data: development only, clearly labeled "DEMO", 
 Candidate first sectors: barbershops and cafés. Final choice depends on owner interviews. Core CRM must work for both with only configuration differences (stage names, sources). Prospect research lives outside the repo; the agency itself will later use this CRM as its own internal prospect tracker.
 
 ## 10. Handoff (rewrite at end of EVERY session, max 5 lines)
-- Last completed: Day 2 — migration `20261219120000_orgs_memberships.sql` (organizations, memberships, is_org_member/is_org_admin, create_organization, last-admin trigger, RLS) + SQL isolation tests in `supabase/tests/`.
-- State: tests pass on local Postgres (and fail when security is weakened); lint/test/build pass. NOT yet applied to the Supabase project; `.env.local` not filled.
-- Decisions: see DECISIONS.md (no INSERT grants; orgs only via create_organization; SQL Editor for migrations; tests end in ROLLBACK). Do not run `prettier --write` on CLAUDE.md.
-- Open issues: apply migration + run rls_isolation.sql in Supabase; pilot sector not chosen; Vercel not linked; Auth URL/redirect settings pending.
-- Next session: Day 3 — auth (sign up/in/out), org creation screen via create_organization, session handling with @supabase/ssr.
+- Last completed: Day 3 — auth: `/registro`, `/ingresar`, `/crear-negocio` (via `create_organization` RPC), `/panel`, sign out, `proxy.ts` session refresh + optimistic redirects, zod validation, e-mail callback `/auth/callback`.
+- State: lint, typecheck, 17 tests, build pass; panel and create-business verified with a mock Supabase. Fixed Next 16 `Date.now()` blocking-route error (`connection()` in `lib/auth/session.ts`). Owner is testing the real flow.
+- Decisions: see DECISIONS.md (zod added; proxy = optimistic only; org check in server pages; Suspense because `cacheComponents` is on). Do not run `prettier --write` on CLAUDE.md.
+- Open issues: owner must set Supabase Site URL/redirect URL + min password 8 and try the flow end to end; pilot sector not chosen; Vercel not linked; no invitations/password reset yet.
+- Next session: Day 4 — customers table + RLS + isolation tests, then list/create/edit/search UI per ROADMAP.

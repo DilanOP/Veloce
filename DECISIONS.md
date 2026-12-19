@@ -21,3 +21,11 @@ One line per decision. Changing the stack requires a written justification here.
 - **Trigger keeps at least one admin per org**; deleting the whole organization is still allowed.
 - **Migrations are plain SQL files applied via the Supabase SQL Editor for now**: no Supabase CLI dependency until we need it.
 - **RLS tests are SQL, transactional (end in ROLLBACK)**: they run unchanged on Supabase and on plain Postgres (`supabase/tests/local_shim.sql` fakes roles and `auth.uid()` locally only).
+- **zod for validation**: one set of schemas (`lib/validation/auth.ts`) runs in the browser and again in every Server Action.
+- **`proxy.ts` only does optimistic checks** (signed in or not, via `getClaims`, no database queries), as the Next.js 16 docs advise; the real checks are `getUser()` in server pages and RLS in the database.
+- **"Does the user have an organization?" is decided in server pages** (`lib/auth/session.ts`), not in the proxy; a query error throws instead of sending the user to create a duplicate business.
+- **Sign up shows the same message whether or not the e-mail already exists** (no account enumeration); sign-in errors are generic.
+- **E-mail confirmation callback always redirects to a fixed internal path** (`/panel` or `/ingresar`), never to a user-supplied URL.
+- **`cacheComponents` stays on (Next 16 scaffold default)**: pages that read the session are wrapped in `Suspense` (`loading.tsx`).
+- **Passwords: 8 to 72 characters** in the app; also set the minimum to 8 in Supabase Auth settings so direct API calls follow the same rule.
+- **`await connection()` before any Supabase call in server pages**: supabase-js reads `Date.now()` to check the session, and Next 16 (Cache Components + prefetch) flags that as a blocking-route error otherwise.

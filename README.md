@@ -39,6 +39,12 @@ npm run format:check
 
 Local Postgres (optional, for development): run `supabase/tests/local_shim.sql`, then the migrations, then `rls_isolation.sql` with `psql`. Never run the shim on Supabase.
 
+## Auth setup (Supabase dashboard)
+
+1. **Authentication → URL Configuration**: Site URL `http://localhost:3000`; add `http://localhost:3000/auth/callback` to Redirect URLs. When deploying, add the production URL and its `/auth/callback` too.
+2. **Authentication → Sign In / Providers → Email**: set the minimum password length to 8. E-mail confirmation can stay on (users must open the link) or be turned off while testing.
+3. Routes: `/registro`, `/ingresar`, `/crear-negocio`, `/panel`. Anyone signed out is sent to `/ingresar`; a signed-in user without a business is sent to `/crear-negocio`.
+
 ## Structure
 
 - `app/` — routes and pages (Next.js App Router)
