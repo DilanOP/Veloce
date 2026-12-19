@@ -5,9 +5,9 @@ Success = a real pilot business uses Veloce daily, pays, and wants to continue.
 ## P0 — MVP (by day)
 
 - **Day 1** — Technical base (done): Next.js, TypeScript strict, Tailwind, Supabase client, lint/format/tests, docs.
-- **Day 2** — Supabase project, first migrations: organizations, memberships, helper functions, RLS.
+- **Day 2** — Supabase project, first migrations (done): organizations, memberships, helper functions, RLS, isolation tests.
 - **Day 3** — Auth (sign up, sign in, sign out) and organization creation. Roles: admin, member.
-- **Day 4** — Isolation tests (Org A cannot touch Org B) as a mandatory test suite.
+- **Day 4** — Extend the isolation suite (started Day 2) as tables arrive; Org A must never touch Org B on any table.
 - **Day 5** — Customers: create, edit, search, contact card.
 - **Day 6** — Pipeline stages and Kanban deals with assignee.
 - **Day 7** — Notes/interactions timeline.

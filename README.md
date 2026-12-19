@@ -31,6 +31,14 @@ npm run build
 npm run format:check
 ```
 
+## Database (Supabase)
+
+1. Create the project in the Supabase dashboard and copy the project URL and anon key into `.env.local` (never the `service_role` key).
+2. Open **SQL Editor** and run, in filename order, each file in `supabase/migrations/`.
+3. Verify isolation: paste `supabase/tests/rls_isolation.sql` into the SQL Editor and run it. It ends with a result `ALL PASSED`; any failure raises an error. It runs inside a transaction and rolls back, so it leaves no data behind.
+
+Local Postgres (optional, for development): run `supabase/tests/local_shim.sql`, then the migrations, then `rls_isolation.sql` with `psql`. Never run the shim on Supabase.
+
 ## Structure
 
 - `app/` — routes and pages (Next.js App Router)
