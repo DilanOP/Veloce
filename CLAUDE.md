@@ -57,8 +57,8 @@ Use migrations from day 1. Seed data: development only, clearly labeled "DEMO", 
 Candidate first sectors: barbershops and cafés. Final choice depends on owner interviews. Core CRM must work for both with only configuration differences (stage names, sources). Prospect research lives outside the repo; the agency itself will later use this CRM as its own internal prospect tracker.
 
 ## 10. Handoff (rewrite at end of EVERY session, max 5 lines)
-- Last completed: Day 0 — CLAUDE.md created, repo not started.
-- State: no code yet.
-- Decisions: none yet.
-- Open issues: pilot sector not chosen; Supabase project and GitHub repo not created.
-- Next session: Day 1 — repo inspection, architecture, DECISIONS.md, folder structure, .env.example.
+- Last completed: Day 1 — technical base: Next.js + TS strict + Tailwind v4, Supabase clients (`lib/supabase/`), ESLint/Prettier/Vitest, docs, Spanish home page.
+- State: lint, typecheck, tests (3) and build pass; no auth, tables or business screens; repo not yet linked to Vercel/Supabase.
+- Decisions: see DECISIONS.md (npm, system fonts, anon key only, `@types/node` v22, `AGENTS.md` ignored). Do not run `prettier --write` on CLAUDE.md.
+- Open issues: pilot sector not chosen; Supabase project and Vercel link not created; env vars empty.
+- Next session: Day 2 — create Supabase project, first migrations (organizations, memberships, RLS helpers).
